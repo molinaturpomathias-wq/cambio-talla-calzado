@@ -3,13 +3,16 @@
 Mathias Miguel Molina Turpo · IESTP Benjamín Franklin  
 Taller de Programación Web · Actividad 05 · Caso 08
 
-## Inicio con Laragon
+## Acceso con Laragon
 
-1. Extrae la carpeta Caso08 en C:\laragon\www. Comprueba que public esté directamente dentro de Caso08. En Laragon inicia Apache y MySQL. Usa PHP 8.1 o superior con PDO MySQL y MySQLi, y MySQL 8.0.16 o superior. Se probó con PHP 8.4 y MySQL 8.4.
-2. En HeidiSQL, abre la sesión local. En Archivo → Cargar archivo SQL, elige sql/instalar.sql en UTF-8. Ejecuta todo con F9 una sola vez sobre una instalación nueva. Crea calzado08, el procedimiento resumen y los datos. Necesitas permiso para crear bases y rutinas. Los archivos 01 y 02 son las dos partes del mismo instalador. Evita ejecutarlos de nuevo.
-3. La configuración de ejemplo usa 127.0.0.1, puerto 3306, usuario root y clave vacía. Si usas otra conexión, copia config/ejemplo.php como config/local.php y edita la copia. Estas credenciales son para prácticas locales.
-4. Abre http://localhost/Caso08/public/ en tu navegador. El ZIP incluye el cargador generado por Composer. Si partes de un clon Git, abre la terminal en la raíz del clon y ejecuta `composer install`. También puedes iniciar el sitio con `php -S 127.0.0.1:8080 -t public` y entrar a http://127.0.0.1:8080/. Mantén el proyecto en tu equipo y usa public como raíz web.
-5. Si aparece un error 500, revisa las credenciales, el puerto y el registro PHP. Si aparece 403 al entrar, comprueba que PHP pueda escribir en session.save_path y que el navegador acepte cookies.
+Con Apache y MySQL activos, abre [el panel de cambios](http://localhost/Caso08/public/index.php). La ruta del proyecto es `C:\laragon\www\Caso08`. Si la aplicación ya funciona, puedes entrar directamente con las cuentas de práctica.
+
+## Primera instalación desde Visual Studio Code
+
+1. Abre la carpeta Caso08 en Visual Studio Code. Se requiere PHP 8.1 o superior con PDO MySQL y MySQLi, MySQL 8.0.16 o superior y Composer.
+2. Si la carpeta `vendor` no existe, ejecuta `composer install` en la terminal de PowerShell.
+3. Solo si la base de datos aún no está instalada, ejecuta `cmd /c "mysql -u root < sql\instalar.sql"`. Este archivo crea calzado08, sus diez tablas, los datos de práctica y el procedimiento resumen. La cuenta debe poder crear bases y rutinas.
+4. La conexión predeterminada usa 127.0.0.1, puerto 3306 y usuario root sin contraseña. Si tu conexión es distinta, copia `config/ejemplo.php` a `config/local.php` y edita la copia en el editor de Visual Studio Code. Guarda tus credenciales locales fuera de Git.
 
 ## Cuentas de práctica
 
@@ -35,11 +38,16 @@ Todas usan la contraseña **Talla08!**. La sesión determina la cuenta. La aplic
 
 **Para repetir**, ejecuta sql/reiniciar_demo.sql solamente en la base ficticia calzado08. Elimina las solicitudes, movimientos, devoluciones e inventario de la simulación y restaura los datos operativos de partida. Conserva los contadores automáticos.
 
-## Variación del docente
+## Variación individual de diciembre
 
-Antes de ejecutar, predice el resultado. El 01/12 es el día cero. El 21/12 han pasado 20 días y entra en el plazo ampliado. El 22/12 han pasado 21 y se rechaza. La ampliación depende del mes de la compra.
+Con la cuenta **puerto**, abre [Plazo de diciembre](http://localhost/Caso08/public/diciembre.php). El 1 de diciembre es el día de compra y se cuenta como día cero. Antes de pulsar cada botón, calcula los días transcurridos.
 
-Copia config/ejemplo.php como config/local.php si aún no lo hiciste. Cambia diciembre20 a true y fecha a '2026-12-21'. Confirma S-7. Restaura la simulación, cambia fecha a '2026-12-22' y vuelve a intentar. Para P02 usa false y '2026-12-17'. Al finalizar vuelve a false y '2026-12-16'. Para ensayar un cambio de dato, pon a cero la cantidad de stock en tienda 2 y variante 2. Incluso el día 21 debe fallar por falta de existencias.
+| Fecha de atención | Días | Resultado esperado | Stock azul 38 / 39 |
+|---|---:|---|---|
+| 21/12/2026 | 20 | Se confirma el cambio y un par pasa a revisión | 2 / 0 |
+| 22/12/2026 | 21 | Se rechaza el cambio y S-7 queda pendiente | 2 / 1 |
+
+Cada botón ejecuta el servicio de confirmación con tablas temporales independientes. Se requiere el permiso CREATE TEMPORARY TABLES. El inventario del panel se conserva. La regla habitual de 15 días sigue vigente fuera de la simulación con la configuración de ejemplo.
 
 ## Comprobaciones en la terminal de Laragon
 
@@ -52,20 +60,6 @@ php pruebas/ejecutar.php
 
 La primera consulta usa MySQLi en modo de solo lectura. La segunda crea y elimina una base temporal con prefijo prueba08_ y necesita privilegios de creación, eliminación y TRIGGER. Vuelve al estado inicial entre escenarios. Los resultados se explican en evidencias.md. Los tres SVG de diagramas se abren en el navegador.
 
-## GitHub
+## Documentación de la entrega
 
-Crea un repositorio vacío llamado cambio-talla-calzado en tu cuenta de GitHub. Déjalo sin README, licencia ni .gitignore iniciales. Desde C:\laragon\www\Caso08 ejecuta las líneas siguientes. La segunda carpeta debe estar libre. El historial corresponde a la versión entregada. Si ya editaste el ZIP, copia tus cambios de código al clon antes de publicarlos y regístralos con un commit propio. Mantén config/local.php fuera de Git.
-
-```powershell
-git clone historial.bundle ../CalzadoGit
-cd ../CalzadoGit
-git log --oneline
-git remote set-url origin https://github.com/molinaturpomathias-wq/cambio-talla-calzado.git
-git push -u origin main
-```
-
-Si cambias el nombre o la cuenta, sustituye la URL por la que muestre GitHub. Verifica que el docente tenga acceso y entrega la URL del repositorio junto con el ZIP. El archivo historial.bundle se incluye en el ZIP y el repositorio excluye vendor porque Composer lo regenera.
-
-## Prueba rápida de diciembre desde el panel
-
-Entra con puerto y pulsa **Probar plazo de diciembre**. Primero explica por qué el 21 es el último día válido. Prueba el 21 y el 22 por separado. Los botones ejecutan confirmarCambio sobre tablas temporales con la solicitud S-7 y el comprobante V-40. Cada intento parte del inventario inicial, incluso si S-7 ya fue clasificada en la tienda. Se necesita el permiso CREATE TEMPORARY TABLES. Para esta opción no se cambia la configuración ni se reinicia la base.
+Consulta [evidencias.md](evidencias.md) para revisar las pruebas P01 a P07, el resultado de la variación individual y la comparación con el CSV. El [README](README.md) reúne los enlaces locales y los diagramas.
