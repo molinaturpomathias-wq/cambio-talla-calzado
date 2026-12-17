@@ -1,0 +1,12 @@
+USE calzado08;
+SET NAMES utf8mb4;
+INSERT INTO tiendas VALUES(1,'Centro'),(2,'Puerto');
+SET @clave='$2y$12$reyBjCT1V.WqdLe9xVCKx.cvKMTldUG6rLF31C6gfSHnMwXggN3wC';
+INSERT INTO cuentas VALUES(1,'puerto',@clave),(2,'centro',@clave),(3,'venta',@clave),(4,'auditor',@clave),(5,'audcentro',@clave),(6,'ventacentro',@clave);
+INSERT INTO permisos VALUES(1,2,'Encargado'),(2,1,'Encargado'),(3,2,'Vendedor'),(4,1,'Auditoría'),(4,2,'Auditoría'),(5,1,'Auditoría'),(6,1,'Vendedor');
+INSERT INTO variantes VALUES(1,'Río','Azul',38),(2,'Río','Azul',39),(3,'Río','Negro',39),(4,'Río','Azul',40);
+INSERT INTO stock VALUES(2,1,2),(2,2,1),(2,3,4),(2,4,0),(1,1,5),(1,2,3);
+INSERT INTO ventas VALUES(1,'V-40','2026-12-01',1),(2,'V-41','2026-12-10',2);
+INSERT INTO lineas VALUES(1,1,1,1,0),(2,2,1,2,0);
+INSERT INTO solicitudes(id,linea,receptora,talla,fisico,token) VALUES(7,1,2,39,'Sin uso','inicial');
+INSERT INTO movimientos(actor,solicitud,accion,fecha_operacion) VALUES(3,7,'Registrar','2026-12-16');

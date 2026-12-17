@@ -1,0 +1,6 @@
+{
+  "name":"taller/caso08",
+  "require":{"php":">=8.1","ext-pdo_mysql":"*","ext-mysqli":"*"},
+  "autoload":{"psr-4":{"Tienda\\":"src/"}},
+  "repositories":[{"packagist.org":false}]
+}
