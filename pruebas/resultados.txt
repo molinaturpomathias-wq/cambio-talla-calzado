@@ -1,0 +1,11 @@
+P01 OK | Confirmada | 1 | 2 | 0 | En revisión | 2
+P02 OK | Pendiente | 0 | 2 | 1 | - | 1
+P03 OK | Pendiente | 0 | 2 | 1 | - | 1
+P04 OK | Confirmada | 1 | 2 | 1 | En revisión | 3
+P05 OK | Confirmada | 1 | 3 | 0 | Disponible | 3
+P06 OK | Pendiente | 0 | 2 | 1 | - | 1
+P07a OK | Pendiente | 0 | 2 | 1 | - | 1
+P07b OK | Confirmada | 1 | 2 | 0 | En revisión | 2
+D21 OK | Confirmada | 1 | 2 | 0 | En revisión | 2
+D22 OK | Pendiente | 0 | 2 | 1 | - | 1
+Extra OK | Pendiente | 0 | 2 | 0 | - | 4

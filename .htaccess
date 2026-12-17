@@ -1,0 +1,6 @@
+Options -Indexes
+<IfModule mod_rewrite.c>
+RewriteEngine On
+RewriteRule ^(?:config|sql|pruebas|src|vendor|vistas|diagramas|\.git)(?:/|$) - [F,L,NC]
+RewriteRule ^(?:historial\.bundle|composer\..*|.*\.md)$ - [F,L,NC]
+</IfModule>
