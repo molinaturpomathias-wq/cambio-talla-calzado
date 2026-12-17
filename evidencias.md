@@ -43,3 +43,12 @@ En Chromium se inició sesión con puerto, se confirmó S-7 y se comprobó la re
 - **P07.** El disparador BEFORE INSERT en movimientos ejecuta SIGNAL SQLSTATE '45000' después de modificar stock, línea, solicitud y recibido. RepositorioPDO::transaccion captura la excepción y ejecuta rollBack sobre la misma conexión. La función foto compara las cinco tablas completas. Al eliminar el disparador, el mismo caso se confirma.
 - **Reporte.** El procedimiento resumen restringe por permisos, tienda y fecha. ReporteCaso calcula una tabla con totales y ReporteVista y ReporteCsv la presentan. El CSV conserva los filtros aplicados.
 - **Uso de IA.** Se utilizó ChatGPT para generar código, pruebas y documentación. Una sugerencia fue condicionar la clasificación al estado En revisión. Se incorporó la comprobación de filas afectadas antes de sumar stock. P05 confirmó el ajuste al repetir Disponible y observar 3 pares en lugar de 4.
+
+## Variación de diciembre en el navegador
+
+Prueba adicional ejecutada en Chromium con PHP 8.4 y MySQL 8.4. Se utilizó la cuenta puerto. La página diciembre.php llama al mismo servicio con una fecha fija y tablas temporales. Las capturas provienen del entorno de pruebas del proyecto.
+
+- [21 de diciembre](pruebas/D21.png). Al cumplirse 20 días de la compra, se aceptó el cambio. El stock azul de talla 39 pasó de 1 a 0 y quedó un par en revisión.
+- [22 de diciembre](pruebas/D22.png). Con 21 días transcurridos, el sistema rechazó la operación por plazo vencido. La solicitud quedó pendiente y se conservó el par de talla 39.
+
+Al volver al panel se verificó que la solicitud original seguía pendiente en la base usada para la comprobación.

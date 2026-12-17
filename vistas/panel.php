@@ -4,6 +4,7 @@ $dia=static fn($d)=>date('d/m/Y',strtotime($d));
 $sedes=implode(' y ',array_column(array_merge($enc,$ventas,$aud),'nombre'));
 ?>
 <div class="meta"><span><?=$ico('tienda')?> <?=h($sedes)?></span><span><?=$ico('fecha')?> <?=$dia($s->hoy)?></span></div>
+<?php if(in_array(2,array_column($enc,"id"))):?><div style="margin-bottom:12px"><a href="diciembre.php">Probar plazo de diciembre →</a></div><?php endif?>
 <div class="portada">
 <h1><?=$aud?'Resumen de cambios':'Cambios de talla'?></h1>
 <p><?=$s->ampliar?'20 días para compras de diciembre y 15 para las demás.':'Plazo de cambio de 15 días calendario.'?></p>

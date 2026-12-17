@@ -65,3 +65,7 @@ git push -u origin main
 ```
 
 Si cambias el nombre o la cuenta, sustituye la URL por la que muestre GitHub. Verifica que el docente tenga acceso y entrega la URL del repositorio junto con el ZIP. El archivo historial.bundle se incluye en el ZIP y el repositorio excluye vendor porque Composer lo regenera.
+
+## Prueba rápida de diciembre desde el panel
+
+Entra con puerto y pulsa **Probar plazo de diciembre**. Primero explica por qué el 21 es el último día válido. Prueba el 21 y el 22 por separado. Los botones ejecutan confirmarCambio sobre tablas temporales con la solicitud S-7 y el comprobante V-40. Cada intento parte del inventario inicial, incluso si S-7 ya fue clasificada en la tienda. Se necesita el permiso CREATE TEMPORARY TABLES. Para esta opción no se cambia la configuración ni se reinicia la base.
