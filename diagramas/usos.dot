@@ -1,0 +1,18 @@
+digraph caso {
+ graph[rankdir=LR,bgcolor="white",pad=.3,ranksep=.7,nodesep=.35,label="01   /   Cambios de talla     •     Casos de uso",labelloc=t,fontname="DejaVu Sans Bold",fontsize=18,fontcolor="#173550"]
+ node[shape=box,style="filled,rounded",fillcolor="#16364f",color="#16364f",fontcolor=white,fontname="DejaVu Sans",fontsize=11,margin=".2,.12"]
+ edge[fontname="DejaVu Sans",fontsize=10,color="#536879",dir=none]
+ Vendedor; Encargado; Auditoría;
+ node[shape=ellipse,fillcolor="#ecfaf5",color="#22856b",fontcolor="#173550"]
+ a[label="CU01   Consultar compra"]
+ b[label="CU02   Registrar solicitud"]
+ c[label="CU03   Confirmar cambio"]
+ d[label="CU04   Clasificar devolución"]
+ e[label="CU05   Consultar resumen"]
+ f[label="CU06   Validar rol y tienda"]
+ g[label="CU07   Exportar CSV"]
+ Vendedor->{a b};Encargado->{a c d};Auditoría->{e g}
+ edge[dir=forward,style=dashed,arrowhead=vee]
+ {b c d e}->f[label="«include»"]
+ g->e[label="«extend»"]
+}

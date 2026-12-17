@@ -1,0 +1,27 @@
+digraph clases {
+ graph[pad=.3,nodesep=.35,ranksep=.65,fontname="DejaVu Sans Bold",fontsize=18,fontcolor="#173550",label="03   /   Clases PHP y relaciones persistidas",labelloc=t]
+ node[shape=record,style=filled,fillcolor="#eff5fb",color="#406182",fontname="DejaVu Sans",fontsize=10,margin=".14,.09"]
+ edge[color="#536879",fontname="DejaVu Sans",fontsize=9]
+ subgraph cluster_php{
+ label="PHP   /   Tienda";fontsize=12;color="#d1dee6";margin=16
+ C[label="{Controlador|atender()}"]
+ S[label="{ServicioCaso|autorizar() · compra() · solicitar()\nconfirmarCambio() · clasificar() · resumen()}"]
+ R[label="{«interface» RepositorioCaso|filas() · ejecutar()\ntransaccion() · ultimo()}"]
+ P[label="{RepositorioPDO|PDO · beginTransaction\ncommit · rollBack}"]
+ T[label="{«abstract» ReporteCaso|tabla() · render()}"]
+ H[label="ReporteVista | render()"]; F[label="ReporteCsv | render()"]
+ C->S; S->R; C->T[label="filas"];
+ R->P[dir=back,arrowtail=empty,style=dashed]
+ T->{H F}[dir=back,arrowtail=empty]
+ }
+ subgraph cluster_bd{
+ label="MySQL   /   Tablas";fontsize=12;color="#d1dee6";margin=16
+ node[fillcolor="#ecfaf5",color="#22856b"]
+ edge[dir=none,taillabel="1",headlabel="0..*",labeldistance=1.6]
+ tiendas->ventas[label="emite"];ventas->lineas[headlabel="1..*"];variantes->lineas;
+ tiendas->stock;variantes->stock;cuentas->permisos;tiendas->permisos
+ lineas->solicitudes;tiendas->solicitudes[label="recibe"];variantes->solicitudes[taillabel="0..1",label="nueva"]
+ solicitudes->recibidos[headlabel="0..1"];solicitudes->movimientos;cuentas->movimientos
+ }
+ P->tiendas[style=invis]
+}
